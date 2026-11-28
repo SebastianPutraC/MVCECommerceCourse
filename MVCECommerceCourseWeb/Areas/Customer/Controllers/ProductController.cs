@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using MVCECommerceCourse.Models;
-using MVCECommerceCourse.Data;
 using MVCECommerceCourse.Business.Services.IServices;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using MVCECommerceCourse.Models;
+using MVCECommerceCourse.Models.ViewModels;
+
 
 namespace MVCECommerceCourseWeb.Controllers
 {
@@ -10,10 +12,12 @@ namespace MVCECommerceCourseWeb.Controllers
     {
         //Since ApplicationDbContext is already created, no need to make a new one and just get the context
         private readonly IProductService _productService;
+        private readonly ICategoryService _categoryService;
 
-        public ProductController(IProductService productService)
+        public ProductController(IProductService productService, ICategoryService categoryService)
         {
             _productService = productService;
+            _categoryService = categoryService;
         }
 
         public async Task<IActionResult> Index()
@@ -25,7 +29,30 @@ namespace MVCECommerceCourseWeb.Controllers
 
         public async Task<IActionResult> Upsert()
         {
-            return View();
+            // Example Using ViewData and ViewBag
+            /*IEnumerable<SelectListItem> categoryList = (await _categoryService.GetAllCategoriesAsync())
+                .Select(c=> new SelectListItem
+                {
+                    Text=c.Name,
+                    Value=c.Id.ToString()
+                });
+
+            //Pretty much do the same thing
+            //ViewData["categoryList"] = categoryList;
+            ViewBag.CategoryList = categoryList;*/
+
+            var categories = await _categoryService.GetAllCategoriesAsync();
+            ProductVM productVM = new()
+            {
+                CategoryList = categories.Select(c => new SelectListItem
+                {
+                    Text = c.Name,
+                    Value = c.Id.ToString()
+                }),
+                Product = new Product()
+            };
+
+            return View(productVM);
         }
 
         [HttpPost]

@@ -34,3 +34,11 @@ This will be used on the javascript file we created previously
 - You can modify the structure of the table on the product.js. You can even put HTML stuff in there, check them out by using "render": function (data) { *codes }
 6.15 :
 - Change the create and views for the Product controller to from Create to Upsert (Update and Insert), combining the two function. Dont forget to change the asp-action on product's index to Upsert
+6.17 :
+- To pass on IEnumerable<SelectListItem> for the dropdown. You can use ViewData["categoryList"] = categoryList that can be passed to view
+- Please check on how the dropdown is shown on the Upsert.cshtml
+6.18 :
+- Use ViewBag instead of the previous ViewData. ViewBag runs in runtime while ViewData runs in compiletime
+6.19 :
+- In general it seems like using ViewData and ViewBag is not always a good idea because its harder to maintain and no error checking for misspelling.
+- Instead just make a ViewModel that store every single data that needs to be inputted or shown. Here the Create view is using ProductVM
