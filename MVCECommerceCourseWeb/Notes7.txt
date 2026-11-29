@@ -1,0 +1,3 @@
+﻿7.1 :
+- Copy the snippet for home (index.html) inside of customer's views
+- Make a _Hero.cshtml to store the hero section of home, do the same for _Newsletter. The underscore denote that this is a partial view
