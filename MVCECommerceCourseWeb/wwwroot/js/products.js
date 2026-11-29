@@ -1,4 +1,11 @@
-﻿new DataTable('#tblData', {
+﻿var productDataTable;
+
+$(document).ready(function ()
+{
+    productDataTable();
+})
+
+productDataTable = new DataTable('#tblData', {
     ajax: '/product/getall',
     columns: [
         { data: 'title', "width": "25%" },

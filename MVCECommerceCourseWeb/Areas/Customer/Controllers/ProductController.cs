@@ -169,16 +169,17 @@ namespace MVCECommerceCourseWeb.Controllers
             {
                 return Json(new { success = false, message = "Invalid ID" });
             }
+
             var productToBeDeleted = await _productService.GetProductByIdAsync(id.Value);
             if (productToBeDeleted == null)
             {
-                return Json(new { success = false, mesage = "Error while deleting" });
+                return Json(new { success = false, message = "Error while deleting" });
             }
 
-            //delete product image if it exists
+            //delete product image if that exists
             if (!string.IsNullOrEmpty(productToBeDeleted.ImageUrl))
             {
-                var imagePath = Path.Combine(_webHostEnvironment.WebRootPath,
+                var imagePath = Path.Combine(_webHostEnvironment.WebRootPath, 
                     productToBeDeleted.ImageUrl.TrimStart('\\', '/'));
 
                 if (System.IO.File.Exists(imagePath))
@@ -187,8 +188,11 @@ namespace MVCECommerceCourseWeb.Controllers
                 }
             }
 
+
             await _productService.DeleteProductAsync(id.Value);
             return Json(new { success = true, message = "Delete Successful" });
+
+
         }
         #endregion
     }
