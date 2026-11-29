@@ -1,0 +1,68 @@
+﻿6.4 :
+- Add another DbSet on the ApplicationDbContext to register the new Product model
+- When using the Package Manager Console, make sure that the default project is set to where the Data and Migration is
+6.5 :
+- Check on how to register a foreign key on the Product that i commented earlier.
+6.6 : 
+- Copy the snipper and add another seeding (modelBuilder) for product in database
+- Thing to note on the SQL Server Management, sometimes closing and opening the program fix issues on updating a table's variable (column)
+6.7 :
+- Adding a new model means adding a new service and controller. For this lecture, the Product needs its own View so we can add them by copying from the
+category Views. It should have all Index, Create, Update, and Delete.cshtml
+- To make the changes from category and product easier, use Find and Replace ("Replace in Files"). You can open up all the new product stuff and pick
+"All Open Documents" from the look in dropdown, then pick Match Case and replace all. 
+Do this with uppercase and lowercase (category -> product), then also singular and plurals (Categories -> Products)
+6.8 :
+- Dont forget to add a new link in header for Product, put both product and category link as asp-area="Customer"
+- Also important thing, inject the ProductService on the program just like CategoryService previously |builder.Services.AddScoped<IProductService, ProductService>();|
+6.9 :
+- Add DataTables from the web into the project (_Layout). Add the css at the top and JS <script> at the bottom. Don't forget to asp-append-version="true" on both,
+this will be used to automatically update when there's changes from the original site
+- Delete the TBody part of the Product's view's index because it will be replaced by Javascript codes, maybe to use the new DataTables functions. Add id="tblData" to the <table> above the deleted code
+6.10 :
+- Create a new products.js Javascript file on web project's wwwroot folder (js). This will be used for the product's index View on the previously deleted table.
+something like this <script src="~/js/products.js" asp-append-version="true"></script>
+- On the ProductController, we can return the Json file of the product. In this case its on the GetAll function. Make a new region at the bottom to seperate API calls and the others
+This will be used on the javascript file we created previously
+6.11 :
+- Copy the Ajax's loading data (on the DataTables site) and put the id on the index's table to the product javascript. The |ajax: '/product/getall',| part will connect to the GetAll() function on the product controller
+- The Ajax's column need to match the number on the index's table column. It also needs to match each variable's name from the model (JSON) to diplay the correct data.
+6.12 :
+- You can get a whole object from the foreign key data by using Include() on the ProductService's GetAllProductsAsync.
+- For optimization, since we already use GetAll (called in product.js) to get the data for the product, on the Index function just comment the var products = await _productService.GetAllProductsAsync();
+6.14 :
+- You can modify the structure of the table on the product.js. You can even put HTML stuff in there, check them out by using "render": function (data) { *codes }
+6.15 :
+- Change the create and views for the Product controller to from Create to Upsert (Update and Insert), combining the two function. Dont forget to change the asp-action on product's index to Upsert
+6.17 :
+- To pass on IEnumerable<SelectListItem> for the dropdown. You can use ViewData["categoryList"] = categoryList that can be passed to view
+- Please check on how the dropdown is shown on the Upsert.cshtml
+6.18 :
+- Use ViewBag instead of the previous ViewData. ViewBag runs in runtime while ViewData runs in compiletime
+6.19 :
+- In general it seems like using ViewData and ViewBag is not always a good idea because its harder to maintain and no error checking for misspelling.
+- Instead just make a ViewModel that store every single data that needs to be inputted or shown. Here the Create view is using ProductVM
+6.20 :
+- Add enctype="multipart/form-data" in the Upsert's <form method="post" asp-controller="Product" asp-action="Create" />. This is used to accept file upload
+- On the Product model, since the Category will not be inserted and instead the one that has value is CategoryId. Make Category to use [ValidateNever]
+6.22 :
+- To accept data from the wwwroot folder. You can use IWebHostEnvironment and inject it into Product Controller
+- product.ImageUrl = Path.Combine(@"\", productPath, fileName).Replace("\\", "/"); Not sure about what this is but the lecturer wil return to it.
+- DONT USE BRAVE WHEN TESTING UPLOADING AN IMAGE. Use microsoft edge instead because somehow it works there but not brave (will return -1 error for some reason)
+6.25 :
+- When updating a product. It is important to save the Id and ImageUrl by putting <input asp-for="Product.Id" hidden/> <input asp-for="Product.ImageUrl" hidden />
+On the Upsert form. The Id makes sense but the reason why we need to save the ImageUrl is because it will default to empty if you didnt put anything there, so the previous image needs to be saved.
+6.26 :
+- Add quill. This will be added on upsert by using their quickstart code. Used for a nice functional text editor 
+- Change the description for upsert from input to textarea. add |<div id="quill-editor" style="height: 200px;"></div>| below it
+- Check on how to make Quill textarea sync with the description box on the bottom of upsert.
+- After syncing is complete, you can make the textarea for description set to hidden
+6.27 :
+- Add sweetalert2 for notification purpose. Copy the "Confirm" dialog on the site that has delete notification and put it on the product.js at the bottom
+- Change how the delete function operate on the product.js from using the onclick event to running the notification. Make sure that the image saved on wwwroot is deleted as well (watch for \\ and /)
+- Dont forget to put the CDN to <script> part of _layout
+6.28 :
+- The |type: 'DELETE',| on the product.js delete function need to match the one on the product controller.
+6.30 :
+- Move the CRUD stuff for product and category (controllers and views) to Admin. Change the asp-area for _layout to Admin as well
+- on product.js, the ajax should also use admin as well (example : '/admin/product/getall'. use that with the other href or onclick event
