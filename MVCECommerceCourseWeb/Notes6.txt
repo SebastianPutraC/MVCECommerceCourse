@@ -52,3 +52,8 @@ This will be used on the javascript file we created previously
 6.25 :
 - When updating a product. It is important to save the Id and ImageUrl by putting <input asp-for="Product.Id" hidden/> <input asp-for="Product.ImageUrl" hidden />
 On the Upsert form. The Id makes sense but the reason why we need to save the ImageUrl is because it will default to empty if you didnt put anything there, so the previous image needs to be saved.
+6.26 :
+- Add quill. This will be added on upsert by using their quickstart code. Used for a nice functional text editor 
+- Change the description for upsert from input to textarea. add |<div id="quill-editor" style="height: 200px;"></div>| below it
+- Check on how to make Quill textarea sync with the description box on the bottom of upsert.
+- After syncing is complete, you can make the textarea for description set to hidden
