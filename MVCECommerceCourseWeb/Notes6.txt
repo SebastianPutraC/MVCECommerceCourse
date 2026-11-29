@@ -42,3 +42,10 @@ This will be used on the javascript file we created previously
 6.19 :
 - In general it seems like using ViewData and ViewBag is not always a good idea because its harder to maintain and no error checking for misspelling.
 - Instead just make a ViewModel that store every single data that needs to be inputted or shown. Here the Create view is using ProductVM
+6.20 :
+- Add enctype="multipart/form-data" in the Upsert's <form method="post" asp-controller="Product" asp-action="Create" />. This is used to accept file upload
+- On the Product model, since the Category will not be inserted and instead the one that has value is CategoryId. Make Category to use [ValidateNever]
+6.22 :
+- To accept data from the wwwroot folder. You can use IWebHostEnvironment and inject it into Product Controller
+- product.ImageUrl = Path.Combine(@"\", productPath, fileName).Replace("\\", "/"); Not sure about what this is but the lecturer wil return to it.
+- DONT USE BRAVE WHEN TESTING UPLOADING AN IMAGE. Use microsoft edge instead because somehow it works there but not brave (will return -1 error for some reason)

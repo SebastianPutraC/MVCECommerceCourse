@@ -45,6 +45,7 @@ namespace MVCECommerceCourse.Models
         //The Product itself wont be registered to the DB,
         //it will refer to the CategoryId which will be stored on the DB
         [ForeignKey("CategoryId")]
+        [ValidateNever]
         public Category Category { get; set; }
     }
 }

@@ -13,11 +13,13 @@ namespace MVCECommerceCourseWeb.Controllers
         //Since ApplicationDbContext is already created, no need to make a new one and just get the context
         private readonly IProductService _productService;
         private readonly ICategoryService _categoryService;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ProductController(IProductService productService, ICategoryService categoryService)
+        public ProductController(IProductService productService, ICategoryService categoryService, IWebHostEnvironment webHostEnvironment)
         {
             _productService = productService;
             _categoryService = categoryService;
+            _webHostEnvironment = webHostEnvironment;
         }
 
         public async Task<IActionResult> Index()
@@ -57,16 +59,51 @@ namespace MVCECommerceCourseWeb.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [ActionName("Create")]
-        public async Task<IActionResult> UpsertPOST(Product product)
+        [ActionName("Upsert")]
+        public async Task<IActionResult> UpsertPOST(ProductVM productVM, IFormFile? file)
         {
             //Default error by checking on the DB requirement
             if (ModelState.IsValid)
             {
-                await _productService.CreateProductAsync(product);
+                string wwwRootPath = _webHostEnvironment.WebRootPath;
+                if (file != null)
+                {
+                    //Random number and character for the new image
+                    string fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+                    //This is the path that will be saved on the database's ImageUrl
+                    string productPath = Path.Combine("images", "products");
+
+                    string finalPath = Path.Combine(wwwRootPath, productPath);
+
+                    if (!Directory.Exists(finalPath))
+                    {
+                        Directory.CreateDirectory(finalPath);
+                    }
+                    using (var fileStream = new FileStream(Path.Combine(finalPath, fileName), FileMode.Create))
+                    {
+                        file.CopyTo(fileStream);
+                    }
+                    //?
+                    productVM.Product.ImageUrl = Path.Combine(@"\", productPath, fileName).Replace("\\", "/");
+                }
+
+                await _productService.CreateProductAsync(productVM.Product);
                 TempData["success"] = "Product created successfully";
 
                 return RedirectToAction("Index");
+            }
+            else
+            {
+                var categories = await _categoryService.GetAllCategoriesAsync();
+                productVM = new()
+                {
+                    CategoryList = categories.Select(c => new SelectListItem
+                    {
+                        Text = c.Name,
+                        Value = c.Id.ToString()
+                    }),
+                    Product = new Product()
+                };
             }
             return View();
         }
