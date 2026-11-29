@@ -5,3 +5,5 @@
 - You can use the _ViewImports to as a "using" port for the views. This time, it need both models and models.viewmodels
 You need to use add this in admin and shared section as well.
 - By using @product.ListPrice.ToString("c"). The "c" will convert it into price ("$40.00" for example)
+7.3 :
+- Copy the snippet for home details (details.html) inside of customer's views
