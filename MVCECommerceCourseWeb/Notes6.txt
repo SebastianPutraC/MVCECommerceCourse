@@ -49,3 +49,6 @@ This will be used on the javascript file we created previously
 - To accept data from the wwwroot folder. You can use IWebHostEnvironment and inject it into Product Controller
 - product.ImageUrl = Path.Combine(@"\", productPath, fileName).Replace("\\", "/"); Not sure about what this is but the lecturer wil return to it.
 - DONT USE BRAVE WHEN TESTING UPLOADING AN IMAGE. Use microsoft edge instead because somehow it works there but not brave (will return -1 error for some reason)
+6.25 :
+- When updating a product. It is important to save the Id and ImageUrl by putting <input asp-for="Product.Id" hidden/> <input asp-for="Product.ImageUrl" hidden />
+On the Upsert form. The Id makes sense but the reason why we need to save the ImageUrl is because it will default to empty if you didnt put anything there, so the previous image needs to be saved.

@@ -29,7 +29,7 @@ namespace MVCECommerceCourseWeb.Controllers
             return View("Index"); 
         }
 
-        public async Task<IActionResult> Upsert()
+        public async Task<IActionResult> Upsert(int? id)
         {
             // Example Using ViewData and ViewBag
             /*IEnumerable<SelectListItem> categoryList = (await _categoryService.GetAllCategoriesAsync())
@@ -54,7 +54,18 @@ namespace MVCECommerceCourseWeb.Controllers
                 Product = new Product()
             };
 
-            return View(productVM);
+            //Seperate update and create function using id value
+            if (id == null || id == 0)
+            {
+                //Create
+                return View(productVM);
+            }
+            else
+            {
+                //Update
+                productVM.Product = await _productService.GetProductByIdAsync(id.Value);
+                return View(productVM);
+            }
         }
 
         [HttpPost]
@@ -87,7 +98,16 @@ namespace MVCECommerceCourseWeb.Controllers
                     productVM.Product.ImageUrl = Path.Combine(@"\", productPath, fileName).Replace("\\", "/");
                 }
 
-                await _productService.CreateProductAsync(productVM.Product);
+                //Seperate update and create function using id value
+                if (productVM.Product.Id == null || productVM.Product.Id == 0)
+                {
+                    await _productService.CreateProductAsync(productVM.Product);
+                }
+                else
+                {
+                    await _productService.UpdateProductAsync(productVM.Product);
+                }
+
                 TempData["success"] = "Product created successfully";
 
                 return RedirectToAction("Index");
