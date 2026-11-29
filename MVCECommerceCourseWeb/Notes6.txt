@@ -57,3 +57,9 @@ On the Upsert form. The Id makes sense but the reason why we need to save the Im
 - Change the description for upsert from input to textarea. add |<div id="quill-editor" style="height: 200px;"></div>| below it
 - Check on how to make Quill textarea sync with the description box on the bottom of upsert.
 - After syncing is complete, you can make the textarea for description set to hidden
+6.27 :
+- Add sweetalert2 for notification purpose. Copy the "Confirm" dialog on the site that has delete notification and put it on the product.js at the bottom
+- Change how the delete function operate on the product.js from using the onclick event to running the notification. Make sure that the image saved on wwwroot is deleted as well (watch for \\ and /)
+- Dont forget to put the CDN to <script> part of _layout
+6.28 :
+- The |type: 'DELETE',| on the product.js delete function need to match the one on the product controller.
