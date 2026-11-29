@@ -63,3 +63,6 @@ On the Upsert form. The Id makes sense but the reason why we need to save the Im
 - Dont forget to put the CDN to <script> part of _layout
 6.28 :
 - The |type: 'DELETE',| on the product.js delete function need to match the one on the product controller.
+6.30 :
+- Move the CRUD stuff for product and category (controllers and views) to Admin. Change the asp-area for _layout to Admin as well
+- on product.js, the ajax should also use admin as well (example : '/admin/product/getall'. use that with the other href or onclick event

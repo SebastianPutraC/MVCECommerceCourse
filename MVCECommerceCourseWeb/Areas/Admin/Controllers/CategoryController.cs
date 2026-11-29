@@ -3,9 +3,9 @@ using MVCECommerceCourse.Models;
 using MVCECommerceCourse.Data;
 using MVCECommerceCourse.Business.Services.IServices;
 
-namespace MVCECommerceCourseWeb.Controllers
+namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
 {
-    [Area("Customer")]
+    [Area("Admin")]
     public class CategoryController : Controller
     {
         //Since ApplicationDbContext is already created, no need to make a new one and just get the context

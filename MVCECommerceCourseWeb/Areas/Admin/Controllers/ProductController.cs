@@ -5,9 +5,9 @@ using MVCECommerceCourse.Models;
 using MVCECommerceCourse.Models.ViewModels;
 
 
-namespace MVCECommerceCourseWeb.Controllers
+namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
 {
-    [Area("Customer")]
+    [Area("Admin")]
     public class ProductController : Controller
     {
         //Since ApplicationDbContext is already created, no need to make a new one and just get the context
