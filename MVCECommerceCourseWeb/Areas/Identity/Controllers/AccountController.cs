@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MVCECommerceCourse.Models;
 using MVCECommerceCourse.Models.ViewModels;
+using MVCECommerceCourse.Utility;
 
 namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
 {
@@ -10,12 +12,15 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
 
         public AccountController(UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager)
+            SignInManager<ApplicationUser> signInManager,
+            RoleManager<IdentityRole> roleManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _roleManager = roleManager;
         }
 
         public IActionResult Login()
@@ -42,12 +47,28 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
 
         public IActionResult Register()
         {
-            return View();
+            var model = new RegisterVM
+            {
+                RoleList =
+                [
+                    new SelectListItem { Text = SD.RoleCustomer, Value = SD.RoleCustomer },
+                    new SelectListItem { Text = SD.RoleAdmin, Value = SD.RoleAdmin },
+                    new SelectListItem { Text = SD.RoleEmployee, Value = SD.RoleEmployee }
+                ]
+            };
+            return View(model);
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterVM registerVM)
         {
+            //?? Why create this on controller instead of initialize it on migration?
+            if (!await _roleManager.RoleExistsAsync(SD.RoleCustomer))
+            {
+                await _roleManager.CreateAsync(new IdentityRole(SD.RoleCustomer));
+                await _roleManager.CreateAsync(new IdentityRole(SD.RoleAdmin));
+                await _roleManager.CreateAsync(new IdentityRole(SD.RoleEmployee));
+            }
             if (ModelState.IsValid)
             {
                 var user = new ApplicationUser
@@ -66,6 +87,15 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
 
                 if (result.Succeeded)
                 {
+                    if(!string.IsNullOrEmpty(registerVM.Role))
+                    {
+                        await _userManager.AddToRoleAsync(user, registerVM.Role);
+                    }
+                    else
+                    {
+                        await _userManager.AddToRoleAsync(user, SD.RoleCustomer);
+                    }
+
                     await _signInManager.SignInAsync(user, isPersistent: false);
                     return RedirectToAction("Index", "Home", new { area = "Customer" });
                 }

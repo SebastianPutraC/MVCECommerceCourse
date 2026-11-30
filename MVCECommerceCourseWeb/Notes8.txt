@@ -23,3 +23,9 @@ need to login again after exiting
 the AddIdentity<ApplicationUser, IdentityRole> function.
 8.11 :
 - @UserManager.GetUserName(User) will get the username(since the name is the same as email, it'll show the email as name)
+8.12 :
+- SD is used to store the available roles. 
+- The Role on the register vm will be stored by the decision based on the RoleList, the RoleList itself is only used to store which role is available and not for database
+8.13 :
+- On the register on AccountController, i dont understand why we need to add the roles based on if we doesnt have any role on the database yet. 
+Instead it could've been better to create it on migration but we'll do with this for now.
