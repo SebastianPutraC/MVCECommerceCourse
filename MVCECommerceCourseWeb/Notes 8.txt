@@ -1,4 +1,4 @@
-﻿8.1
+﻿8.1 :
 - Install package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' for changing the DbContext to IdentityDbContext.
 - Also IdentityUser is from 'Microsoft.AspNetCore.Identity'
 - Before adding migration to read the changes. Make sure to add a new identity on program.cs 
@@ -6,3 +6,6 @@
 - app.UseAuthentication(); is added on program.cs. It should always be above UseAutorization();
 - base.OnModelCreating(modelBuilder); is used for schema on the DB for identity
 - Again make sure you add-migration on the correct project (DataAccess for here)
+8.2 :
+- To add custom data for IdentityUser, you can simply inherit it to another model (ApplicationUser)
+- Application User will be used so replaced any IdentityUser reference
