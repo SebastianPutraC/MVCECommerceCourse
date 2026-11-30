@@ -1,0 +1,13 @@
+﻿7.1 :
+- Copy the snippet for home (index.html) inside of customer's views
+- Make a _Hero.cshtml to store the hero section of home, do the same for _Newsletter. The underscore denote that this is a partial view
+7.2 :
+- You can use the _ViewImports to as a "using" port for the views. This time, it need both models and models.viewmodels
+You need to use add this in admin and shared section as well.
+- By using @product.ListPrice.ToString("c"). The "c" will convert it into price ("$40.00" for example)
+7.3 :
+- Copy the snippet for home details (details.html) inside of customer's views
+- Make sure to link the individual book from the catalogue to the details view by adding asp-action="Details"
+the route for the url also needs to be added by using asp-route-productId="@product.Id"
+7.4 :
+- Description uses Hthml.Raw(@Mode.Description) to remove the <p> at the start and the end
