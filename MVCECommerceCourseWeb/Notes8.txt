@@ -14,3 +14,7 @@
 8.4 :
 - Dont forget to use (or copy) the _ValidationScriptsPartial from other views (upsert, create, etc) and put it below. This is used
 to display error message when a user input form wrong
+8.7 :
+- |await _signInManager.SignInAsync(user, isPersistent: false);| isPersistent if true will store cookie so that the user wont 
+need to login again after exiting
+- In the same class, redirecting to another area needs to be specified, example : |RedirectToAction("Index", "Home", new { area = "Customer" });|
