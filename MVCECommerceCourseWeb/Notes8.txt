@@ -11,3 +11,6 @@
 - Application User will be used so replaced any IdentityUser reference
 8.3 :
 - Make Identity folder with controller and view. The Login, Register, and Access Denied has snippet to be copied
+8.4 :
+- Dont forget to use (or copy) the _ValidationScriptsPartial from other views (upsert, create, etc) and put it below. This is used
+to display error message when a user input form wrong
