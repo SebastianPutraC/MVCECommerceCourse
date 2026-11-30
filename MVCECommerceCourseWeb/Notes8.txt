@@ -9,3 +9,5 @@
 8.2 :
 - To add custom data for IdentityUser, you can simply inherit it to another model (ApplicationUser)
 - Application User will be used so replaced any IdentityUser reference
+8.3 :
+- Make Identity folder with controller and view. The Login, Register, and Access Denied has snippet to be copied
