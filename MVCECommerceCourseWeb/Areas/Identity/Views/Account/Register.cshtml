@@ -1,4 +1,6 @@
-﻿<div class="container">
+﻿@model RegisterVM
+
+<div class="container mb-4">
     <div class="row justify-content-center mt-5 mb-5">
         <div class="col-md-8 col-lg-7">
             <div class="card shadow-sm border overflow-hidden">
@@ -9,66 +11,76 @@
                 </div>
 
                 <div class="card-body p-5">
-                    <form>
-                        <!-- TODO: Add validation summary for ModelOnly errors with class "text-danger mb-3" -->
+                    <form method="post">
+                        <!-- Add validation summary for ModelOnly errors with class "text-danger mb-3" -->
+                        <<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for Name property -->
-                                <label>Name</label>
-                                <input type="text" class="form-control" placeholder="John Doe" />
+                                <!-- Add label, input and validation tag helper for Name property -->
+                                    <label asp-for="@Model.Name" class="form-label">Name</label>
+                                    <input asp-for="@Model.Name" class="form-control form-control-lg" placeholder="John Doe" />
+                                    <span asp-validation-for="@Model.Name" class="text-danger"></span>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for Email property -->
-                                <label>Email</label>
-                                <input type="email" class="form-control" placeholder="name@example.com" />
+                                <!-- Add label, input and validation tag helper for Email property -->
+                                    <label asp-for="@Model.Email" class="form-label">Email</label>
+                                    <input asp-for="@Model.Email" type="email" class="form-control form-control-lg" placeholder="name@example.com" />
+                                    <span asp-validation-for="@Model.Email" class="text-danger"></span>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for Password property -->
-                                <label>Password</label>
-                                <input type="password" class="form-control" placeholder="••••••••" />
+                                <!-- Add label, input and validation tag helper for Password property -->
+                                <label asp-for="@Model.Password" class="form-label"></label>
+                                <input asp-for="@Model.Password" type="password" class="form-control" placeholder="••••••••" />
+                                <span asp-validation-for="@Model.Password" class="text-danger"></span>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for ConfirmPassword property -->
-                                <label>Confirm Password</label>
-                                <input type="password" class="form-control" placeholder="••••••••" />
+                                <!--  Add label, input and validation tag helper for ConfirmPassword property -->
+                                <label asp-for="@Model.ConfirmPassword" class="form-label"></label>
+                                <input asp-for="@Model.ConfirmPassword" type="password" class="form-control" placeholder="••••••••" />
+                                <span asp-validation-for="@Model.ConfirmPassword" class="text-danger"></span>
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <!-- TODO: Add label, input and validation tag helper for PhoneNumber property -->
-                            <label>Phone Number</label>
-                            <input type="text" class="form-control" placeholder="(123) 456-7890" />
+                            <!--  Add label, input and validation tag helper for PhoneNumber property -->
+                            <label asp-for="@Model.PhoneNumber" class="form-label"></label>
+                            <input asp-for ="@Model.PhoneNumber" type="text" class="form-control" placeholder="(123) 456-7890" />
+                             <span asp-validation-for="@Model.PhoneNumber" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
-                            <!-- TODO: Add label, input and validation tag helper for StreetAddress property -->
-                            <label>Street Address</label>
-                            <input type="text" class="form-control" placeholder="123 Main St" />
+                            <!--Add label, input and validation tag helper for StreetAddress property -->
+                            <label asp-for="@Model.StreetAddress" class="form-label"></label>
+                            <input asp-for="@Model.StreetAddress" type="text" class="form-control" placeholder="123 Main St" />
+                             <span asp-validation-for="@Model.StreetAddress" class="text-danger"></span>
                         </div>
 
                         <div class="row">
                             <div class="col-md-5 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for City property -->
-                                <label>City</label>
-                                <input type="text" class="form-control" placeholder="New York" />
+                                <!--Add label, input and validation tag helper for City property -->
+                                <label asp-for="@Model.City" class="form-label"></label>
+                                <input asp-for="@Model.City" type="text" class="form-control" placeholder="New York" />
+                                <span asp-validation-for="@Model.City" class="text-danger"></span>
                             </div>
 
                             <div class="col-md-4 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for State property -->
-                                <label>State</label>
-                                <input type="text" class="form-control" placeholder="NY" />
+                                <!-- Add label, input and validation tag helper for State property -->
+                                <label asp-for="@Model.State" class="form-label"></label>
+                                <input asp-for="@Model.State" type="text" class="form-control" placeholder="NY" />
+                                <span asp-validation-for="@Model.State" class="text-danger"></span>
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for PostalCode property -->
-                                <label>Postal Code</label>
-                                <input type="text" class="form-control" placeholder="10001" />
+                                <!-- Add label, input and validation tag helper for PostalCode property -->
+                                <label asp-for="@Model.PostalCode" class="form-label"></label>
+                                <input asp-for="@Model.PostalCode" type="text" class="form-control" placeholder="10001" />
+                                <span asp-validation-for="@Model.PostalCode" class="text-danger"></span>
                             </div>
                         </div>
 
@@ -80,11 +92,16 @@
                     <hr class="my-4" />
 
                     <div class="text-center">
-                        <!-- TODO: Add Link -->
-                        <p class="mb-0">Already have an account? <a href="#" class="fw-semibold text-decoration-none" style="color: #17A34A;">Log in</a></p>
+                        <!-- Add Link -->
+                        <p class="mb-0">Already have an account? <a asp-action="Login" class="fw-semibold text-decoration-none" style="color: #17A34A;">Log in</a></p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
