@@ -18,3 +18,8 @@ to display error message when a user input form wrong
 - |await _signInManager.SignInAsync(user, isPersistent: false);| isPersistent if true will store cookie so that the user wont 
 need to login again after exiting
 - In the same class, redirecting to another area needs to be specified, example : |RedirectToAction("Index", "Home", new { area = "Customer" });|
+8.8 :
+- For password, you can specify which condition is acceptable at the program.cs. By adding options=> on 
+the AddIdentity<ApplicationUser, IdentityRole> function.
+8.11 :
+- @UserManager.GetUserName(User) will get the username(since the name is the same as email, it'll show the email as name)
