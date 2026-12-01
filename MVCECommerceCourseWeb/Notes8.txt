@@ -34,3 +34,9 @@ Instead it could've been better to create it on migration but we'll do with this
 - You can use [AllowAnonymous] to allow access to a function even if the controller has [Authorize] on it. 
 - Configure the cookie on the program.cs to redirect to login, logout, and access denied page if the user isnt authorized. Example, this will happen if 
 you try to create a product without logging in or didnt use an admin account. The user will be redirected to the login page
+8.15 :
+- When prompted to login with a non-admin account, the user will be redirected to the access denied page. They should be able to return to the same page if their new login account
+is authorized to access the page. This will use |ViewData["ReturnUrl"] = returnUrl;| To store the previous page
+- On the login page , you can use |asp-route-returnUrl="@ViewData["ReturnUrl"]"| to store the previous page and redirect to it after login. This is placed on the <form> tag and 
+to the button that redirect to the register/login page.
+- Pass the returnUrl to the register page as well
