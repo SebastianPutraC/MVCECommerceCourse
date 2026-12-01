@@ -29,3 +29,8 @@ the AddIdentity<ApplicationUser, IdentityRole> function.
 8.13 :
 - On the register on AccountController, i dont understand why we need to add the roles based on if we doesnt have any role on the database yet. 
 Instead it could've been better to create it on migration but we'll do with this for now.
+8.14 : 
+- Add [Authorize (Roles = SD.RoleAdmin)] on the controller to make sure only authorized admin can access it. You can use this in controller level or only for specific functions
+- You can use [AllowAnonymous] to allow access to a function even if the controller has [Authorize] on it. 
+- Configure the cookie on the program.cs to redirect to login, logout, and access denied page if the user isnt authorized. Example, this will happen if 
+you try to create a product without logging in or didnt use an admin account. The user will be redirected to the login page

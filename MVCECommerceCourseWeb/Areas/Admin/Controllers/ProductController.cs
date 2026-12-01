@@ -3,11 +3,14 @@ using MVCECommerceCourse.Business.Services.IServices;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MVCECommerceCourse.Models;
 using MVCECommerceCourse.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using MVCECommerceCourse.Utility;
 
 
 namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = SD.RoleAdmin)]
     public class ProductController : Controller
     {
         //Since ApplicationDbContext is already created, no need to make a new one and just get the context
@@ -22,6 +25,7 @@ namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
             _webHostEnvironment = webHostEnvironment;
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             //Because we use GetAll for product, we dont need to ask for the product again
@@ -156,6 +160,7 @@ namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
 
 
         #region API CALLS
+        [AllowAnonymous]
         public async Task<IActionResult> GetAll()
         {
             var products = await _productService.GetAllProductsAsync(true);
