@@ -1,11 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using MVCECommerceCourse.Models;
-using MVCECommerceCourse.Data;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MVCECommerceCourse.Business.Services.IServices;
+using MVCECommerceCourse.Data;
+using MVCECommerceCourse.Models;
+using MVCECommerceCourse.Utility;
 
 namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = SD.RoleAdmin)]
     public class CategoryController : Controller
     {
         //Since ApplicationDbContext is already created, no need to make a new one and just get the context
@@ -16,6 +19,7 @@ namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
             _categoryService = categoryService;
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var categories = await _categoryService.GetAllCategoriesAsync();

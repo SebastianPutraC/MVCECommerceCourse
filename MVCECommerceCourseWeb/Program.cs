@@ -1,7 +1,9 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MVCECommerceCourse.Business.Services;
 using MVCECommerceCourse.Business.Services.IServices;
 using MVCECommerceCourse.Data;
+using MVCECommerceCourse.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,8 +16,26 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings:SQLConnection").Value);
     options.UseSqlServer(builder.Configuration.GetConnectionString("SQLConnection"));
 });
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+{
+    options.Password.RequireDigit = true;              // Must have at least one number (0-9)
+    options.Password.RequireLowercase = true;          // Must have at least one lowercase letter (a-z)
+    options.Password.RequireUppercase = true;          // Must have at least one uppercase letter (A-Z)
+    options.Password.RequireNonAlphanumeric = true;    // Must have at least one special character (!@#$%^&*)
+    options.Password.RequiredLength = 7;               // Minimum 7 characters
+    options.Password.RequiredUniqueChars = 1;          // Minimum unique characters
+}).AddEntityFrameworkStores<ApplicationDbContext>();
+
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IProductService, ProductService>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = $"/Identity/Account/Login";
+    options.LogoutPath = $"/Identity/Account/Logout";
+    options.AccessDeniedPath = $"/Identity/Account/AccessDenied";
+    options.ExpireTimeSpan = TimeSpan.FromDays(30); 
+});
 
 var app = builder.Build();
 
@@ -30,6 +50,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

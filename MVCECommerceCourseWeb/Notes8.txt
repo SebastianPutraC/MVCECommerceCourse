@@ -1,0 +1,42 @@
+﻿8.1 :
+- Install package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' for changing the DbContext to IdentityDbContext.
+- Also IdentityUser is from 'Microsoft.AspNetCore.Identity'
+- Before adding migration to read the changes. Make sure to add a new identity on program.cs 
+|builder.Services.AddIdentity<IdentityUser, IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>();|
+- app.UseAuthentication(); is added on program.cs. It should always be above UseAutorization();
+- base.OnModelCreating(modelBuilder); is used for schema on the DB for identity
+- Again make sure you add-migration on the correct project (DataAccess for here)
+8.2 :
+- To add custom data for IdentityUser, you can simply inherit it to another model (ApplicationUser)
+- Application User will be used so replaced any IdentityUser reference
+8.3 :
+- Make Identity folder with controller and view. The Login, Register, and Access Denied has snippet to be copied
+8.4 :
+- Dont forget to use (or copy) the _ValidationScriptsPartial from other views (upsert, create, etc) and put it below. This is used
+to display error message when a user input form wrong
+8.7 :
+- |await _signInManager.SignInAsync(user, isPersistent: false);| isPersistent if true will store cookie so that the user wont 
+need to login again after exiting
+- In the same class, redirecting to another area needs to be specified, example : |RedirectToAction("Index", "Home", new { area = "Customer" });|
+8.8 :
+- For password, you can specify which condition is acceptable at the program.cs. By adding options=> on 
+the AddIdentity<ApplicationUser, IdentityRole> function.
+8.11 :
+- @UserManager.GetUserName(User) will get the username(since the name is the same as email, it'll show the email as name)
+8.12 :
+- SD is used to store the available roles. 
+- The Role on the register vm will be stored by the decision based on the RoleList, the RoleList itself is only used to store which role is available and not for database
+8.13 :
+- On the register on AccountController, i dont understand why we need to add the roles based on if we doesnt have any role on the database yet. 
+Instead it could've been better to create it on migration but we'll do with this for now.
+8.14 : 
+- Add [Authorize (Roles = SD.RoleAdmin)] on the controller to make sure only authorized admin can access it. You can use this in controller level or only for specific functions
+- You can use [AllowAnonymous] to allow access to a function even if the controller has [Authorize] on it. 
+- Configure the cookie on the program.cs to redirect to login, logout, and access denied page if the user isnt authorized. Example, this will happen if 
+you try to create a product without logging in or didnt use an admin account. The user will be redirected to the login page
+8.15 :
+- When prompted to login with a non-admin account, the user will be redirected to the access denied page. They should be able to return to the same page if their new login account
+is authorized to access the page. This will use |ViewData["ReturnUrl"] = returnUrl;| To store the previous page
+- On the login page , you can use |asp-route-returnUrl="@ViewData["ReturnUrl"]"| to store the previous page and redirect to it after login. This is placed on the <form> tag and 
+to the button that redirect to the register/login page.
+- Pass the returnUrl to the register page as well
