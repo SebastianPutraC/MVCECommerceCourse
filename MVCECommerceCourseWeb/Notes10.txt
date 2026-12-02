@@ -1,0 +1,3 @@
+﻿10.2 :
+- ID for user in ShoppingCart model is string because its set to string on the database
+- [NotMapped] is an attribute that will ignore migration from putting this variable to database
