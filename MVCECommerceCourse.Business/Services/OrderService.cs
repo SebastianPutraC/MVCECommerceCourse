@@ -1,0 +1,63 @@
+﻿using Microsoft.EntityFrameworkCore;
+using MVCECommerceCourse.Business.Services.IServices;
+using MVCECommerceCourse.Data;
+using MVCECommerceCourse.Models;
+namespace MVCECommerceCourse.Business.Services
+{
+    public class OrderService : IOrderService
+    {
+        private readonly ApplicationDbContext _db;
+        public OrderService(ApplicationDbContext db)
+        {
+            _db = db;
+        }
+        public async Task<OrderHeader> CreateOrderAsync(OrderHeader orderHeader)
+        {
+            _db.OrderHeaders.Add(orderHeader);
+            await _db.SaveChangesAsync();
+            return orderHeader;
+        }
+
+        public async Task<IEnumerable<OrderHeader?>> GetAllOrderAsync(string? userId = null, string? status = null, 
+            bool includeUser = false, bool includeDetails = false)
+        {
+            var query = _db.OrderHeaders.AsQueryable();
+
+            if (includeUser)
+            {
+                query = query.Include(o => o.ApplicationUser);
+            }
+            if (includeDetails)
+            {
+                query = query.Include(u => u.OrderDetails).ThenInclude(u => u.Product);
+            }
+            if (!string.IsNullOrEmpty(userId))
+            {
+                query = query.Where(u => u.ApplicationUserId == userId);
+            }
+            if (!string.IsNullOrEmpty(status))
+            {
+                query = query.Where(u => u.OrderStatus == status);
+            }
+
+            return await query.ToListAsync();
+        }
+
+        public async Task<OrderHeader?> GetOrderByIdAsync(int id, bool includeUser = false, 
+            bool includeDetails = false)
+        {
+            var query = _db.OrderHeaders.AsQueryable();
+
+            if (includeUser)
+            {
+                query = query.Include(o => o.ApplicationUser);
+            }
+            if (includeDetails)
+            {
+                query = query.Include(u => u.OrderDetails).ThenInclude(u => u.Product);
+            }
+
+            return await query.FirstOrDefaultAsync(u => u.Id == id);
+        }
+    }
+}

@@ -1,0 +1,7 @@
+﻿11.2 :
+- Add OrderDetails property to OrderHeader model. This will allow us to access the order details associated with a specific order header.
+this represent the individual items in the order.
+11.3 :
+- Learn about the query on Orderservice. Learn the difference between Include and ThenInclude. 
+11.4 :
+- Copy snippet for the OrderConfiramtion view
