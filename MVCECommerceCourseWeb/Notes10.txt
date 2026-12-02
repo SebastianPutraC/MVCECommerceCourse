@@ -8,3 +8,5 @@ This is possible because of the foreign key relationship between Product and Sho
 - You can retrieve UserID by using claimsIdentity = (ClaimsIdentity)User.Identity; somehow. 
 This is used on the HomeController's DetailsPOST post method.
 - On details page. Dont forget to add a hidden input field for ProductId and bind the quantity input to the Count property of the ShoppingCart model.
+10.10 :
+- Copy the snippet for CartController Index view. There should be 2 files to copy into the _Layout for the cart 
