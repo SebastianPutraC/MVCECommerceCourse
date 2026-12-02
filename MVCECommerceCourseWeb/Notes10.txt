@@ -4,3 +4,7 @@
 10.6 :
 - On the ShoppingCartService, we can use Include() to get the whole product object instead of just the ProductId. 
 This is possible because of the foreign key relationship between Product and ShoppingCart.
+10.9 :
+- You can retrieve UserID by using claimsIdentity = (ClaimsIdentity)User.Identity; somehow. 
+This is used on the HomeController's DetailsPOST post method.
+- On details page. Dont forget to add a hidden input field for ProductId and bind the quantity input to the Count property of the ShoppingCart model.
