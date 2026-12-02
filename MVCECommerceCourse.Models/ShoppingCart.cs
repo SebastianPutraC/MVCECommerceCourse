@@ -8,6 +8,7 @@ namespace MVCECommerceCourse.Models
     {
         public int Id { get; set; }
 
+        public int ProductId { get; set; }
         [ForeignKey("ProductId")]
         [ValidateNever]
         public Product Product { get; set; }
