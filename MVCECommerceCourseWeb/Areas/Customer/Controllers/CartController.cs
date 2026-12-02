@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using MVCECommerceCourse.Business.Services.IServices;
 using MVCECommerceCourse.Models;
 using MVCECommerceCourse.Models.ViewModels;
+using MVCECommerceCourse.Utility;
 using System.Diagnostics;
 using System.Security.Claims;
 
@@ -56,7 +57,35 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
             }
             return View(shoppingCartVM);
         }
-       
+
+        [HttpPost]
+        [ActionName("Index")]
+        public async Task<IActionResult> IndexPOST(ShoppingCartVM shoppingCartVM)
+        {
+            var claimsIdentity = (ClaimsIdentity)User.Identity;
+            var userId = claimsIdentity?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
+            var cartItems = await _shoppingCartService.GetUserCartItemsAsync(userId);
+
+            shoppingCartVM.ShoppingCartList = cartItems;
+            shoppingCartVM.OrderHeader.OrderDate = DateTime.UtcNow;
+            shoppingCartVM.OrderHeader.ApplicationUserId = userId;
+
+            foreach (var cart in shoppingCartVM.ShoppingCartList)
+            {
+                shoppingCartVM.OrderHeader.OrderTotal += (cart.Product.Price * cart.Count);
+            }
+
+            shoppingCartVM.OrderHeader.OrderStatus = SD.StatusPending;
+
+            //Create Order
+            return View(shoppingCartVM);
+        }
+
         public async Task<IActionResult> Plus (int cartId)
         {
             var cart = await _shoppingCartService.GetCarByIdAsync(cartId);
