@@ -1,3 +1,6 @@
 ﻿10.2 :
 - ID for user in ShoppingCart model is string because its set to string on the database
 - [NotMapped] is an attribute that will ignore migration from putting this variable to database
+10.6 :
+- On the ShoppingCartService, we can use Include() to get the whole product object instead of just the ProductId. 
+This is possible because of the foreign key relationship between Product and ShoppingCart.
