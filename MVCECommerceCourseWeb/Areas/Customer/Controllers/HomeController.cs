@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using MVCECommerceCourse.Business.Services.IServices;
+using MVCECommerceCourse.Models;
 using System.Diagnostics;
 
 namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
@@ -22,7 +23,18 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
         public async Task<IActionResult> Details(int productId)
         {
             var product = await _productService.GetProductByIdAsync(productId, includeCategory: true);
-            return View(product);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            ShoppingCart cart = new()
+            {
+                Product = product,
+                Count = 1,
+                ProductId = product.Id
+            };
+            return View(cart);
         }
 
         public IActionResult Privacy()
