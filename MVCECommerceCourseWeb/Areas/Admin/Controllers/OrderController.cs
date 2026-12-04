@@ -2,6 +2,7 @@
 using MVCECommerceCourse.Business.Services.IServices;
 using Microsoft.AspNetCore.Authorization;
 using MVCECommerceCourse.Utility;
+using MVCECommerceCourse.Models;
 
 
 namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
@@ -10,8 +11,10 @@ namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
     [Authorize(Roles = SD.RoleAdmin)]
     public class OrderController : Controller
     {
-        //Since ApplicationDbContext is already created, no need to make a new one and just get the context
         private readonly IOrderService _orderService;
+
+        [BindProperty]
+        public OrderHeader OrderHeader { get; set; }
 
         public OrderController(IOrderService orderService)
         {
@@ -21,11 +24,16 @@ namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
-            //Because we use GetAll for product, we dont need to ask for the product again
-            //var products = await _productService.GetAllProductsAsync();
-            return View("Index"); 
+            return View(); 
         }
-    
+        [AllowAnonymous]
+        public async Task<IActionResult> Details(int orderId)
+        {
+            OrderHeader = await _orderService.GetOrderByIdAsync(orderId, 
+                includeDetails:true, includeUser:true);
+            return View();
+        }
+
         #region API CALLS
         [AllowAnonymous]
         public async Task<IActionResult> GetAll()

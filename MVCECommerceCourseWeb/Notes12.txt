@@ -1,4 +1,9 @@
 ﻿12.1 :
 - The index view for the new OrderController is copied from the product's index view. The javascript also is copied from
 the produtcts.js file. The javascript file is renamed to orders.js and the change the <script> code 
+12.2 :
 - Dont forget to add the new link to the _adminSidebarNav.cshtml file. The link should be to the OrderController's Index action.
+12.3 :
+- [BindProperty] is used for the OrderHeader property in OrderController.
+- On the orders.js file, copy the snippet for the "orderStatus" column
+- Copy another snippet as well for the Order's Details view.
