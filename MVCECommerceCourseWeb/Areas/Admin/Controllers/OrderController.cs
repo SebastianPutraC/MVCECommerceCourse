@@ -32,7 +32,7 @@ namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
         {
             OrderHeader = await _orderService.GetOrderByIdAsync(orderId, 
                 includeDetails:true, includeUser:true);
-            return View();
+            return View(OrderHeader);
         }
 
         #region API CALLS
