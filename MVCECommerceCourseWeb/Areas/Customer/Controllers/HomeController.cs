@@ -56,7 +56,7 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
             shoppingCart.ApplicationUserId = userId;
             await _shoppingCartService.AddToCartAsync(shoppingCart);
             TempData["success"] = "Item added to cart";
-            return RedirectToAction("Details", new { productId = shoppingCart.ProductId });
+            return RedirectToAction("Index");
         }
 
         public IActionResult Privacy()

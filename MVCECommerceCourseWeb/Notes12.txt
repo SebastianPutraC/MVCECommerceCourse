@@ -13,3 +13,6 @@ The easiest way to match them without caring for upper/lowercase is just by usin
 - In the same function. Add check for "all" so that the query will simply get all of the orders without filtering based on the specific status
 12.6 :
 - var status = Context.Request.Query["status"]; This is used on the Order index to retrive the status from the URL
+12.7 :
+- On order index, using |var containerClass = isCustomer ? "container my-4 pt-3" : "container-fluid py-4";|
+the var containerClass can be dynamically for other class (example class="@containerClass")
