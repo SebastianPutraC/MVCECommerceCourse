@@ -1,0 +1,18 @@
+﻿12.1 :
+- The index view for the new OrderController is copied from the product's index view. The javascript also is copied from
+the produtcts.js file. The javascript file is renamed to orders.js and the change the <script> code 
+12.2 :
+- Dont forget to add the new link to the _adminSidebarNav.cshtml file. The link should be to the OrderController's Index action.
+12.3 :
+- [BindProperty] is used for the OrderHeader property in OrderController.
+- On the orders.js file, copy the snippet for the "orderStatus" column
+- Copy another snippet as well for the Order's Details view.
+12.5 :
+- To make sure that the Status matches the ones on SD. We need to change how it being checked on GetAllOrderAsyncs on OrderService
+The easiest way to match them without caring for upper/lowercase is just by using ToLower for both variable to check
+- In the same function. Add check for "all" so that the query will simply get all of the orders without filtering based on the specific status
+12.6 :
+- var status = Context.Request.Query["status"]; This is used on the Order index to retrive the status from the URL
+12.7 :
+- On order index, using |var containerClass = isCustomer ? "container my-4 pt-3" : "container-fluid py-4";|
+the var containerClass can be dynamically for other class (example class="@containerClass")
