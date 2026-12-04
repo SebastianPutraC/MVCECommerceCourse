@@ -8,6 +8,6 @@ namespace MVCECommerceCourse.Business.Services.IServices
             bool includeUser = false, bool includeDetails = false);
         Task <IEnumerable<OrderHeader?>> GetAllOrderAsync(string? userId = null, string? status = null,
             bool includeUser = false, bool includeDetails = false);
-
+        Task UpdateOrderAsync(OrderHeader orderHeader);
     }
 }
