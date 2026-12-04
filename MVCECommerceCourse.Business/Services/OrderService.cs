@@ -2,6 +2,7 @@
 using MVCECommerceCourse.Business.Services.IServices;
 using MVCECommerceCourse.Data;
 using MVCECommerceCourse.Models;
+using MVCECommerceCourse.Utility;
 namespace MVCECommerceCourse.Business.Services
 {
     public class OrderService : IOrderService
@@ -63,6 +64,31 @@ namespace MVCECommerceCourse.Business.Services
         public async Task UpdateOrderAsync(OrderHeader orderHeader)
         {
             _db.OrderHeaders.Update(orderHeader);
+            await _db.SaveChangesAsync();
+        }
+
+        public async Task UpdateOrderStatusAsync(int id, string orderStatus, string? carrier = null, string? trackingNumber = null)
+        {
+            var order = await _db.OrderHeaders.FindAsync(id);
+            if (order == null)
+            {
+                throw new KeyNotFoundException($"order {id} not found");
+            }
+            order.OrderStatus = orderStatus;
+
+            if (orderStatus == SD.StatusShipped)
+            {
+                order.ShippingDate = DateTime.UtcNow;
+                if (!string.IsNullOrEmpty(carrier))
+                {
+                    order.Carrier = carrier;
+                }
+                if (!string.IsNullOrEmpty(trackingNumber))
+                {
+                    order.TrackingNumber = trackingNumber;
+                }
+            }
+
             await _db.SaveChangesAsync();
         }
     }

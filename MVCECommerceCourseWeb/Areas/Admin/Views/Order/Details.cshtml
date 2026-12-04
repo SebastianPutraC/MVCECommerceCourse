@@ -1,7 +1,12 @@
 ﻿@using MVCECommerceCourse.Utility
 @model OrderHeader
 
-<div class="container-fluid py-3">
+@{
+    var isCustomer = User.IsInRole(SD.RoleCustomer);
+    var containerClass = isCustomer ? "container my-4 pt-3" : "container-fluid py-4";
+}
+
+<div class="@containerClass">
     <form method="post">
         @* Add hidden input for order ID *@
         <input asp-for="Id" hidden/>
@@ -33,8 +38,15 @@
                             <label class="col-4 col-form-label small fw-medium text-secondary">Name</label>
                             <div class="col-8">
                                 @* Bind to Name property, make editable for admin, readonly for customer *@
-                                <input asp-for="Name" class="form-control form-control-sm"  />
-                                <span asp-validation-for="Name" class="text-danger small"></span>
+                                @if (isCustomer)
+                                    {
+                                    <input asp-for="Name" disabled class="form-control form-control-sm" />
+                                    }
+                                    else
+                                    {
+                                    <input asp-for="Name" class="form-control form-control-sm" />
+                                    <span asp-validation-for="Name" class="text-danger small"></span>
+                                    }
                             </div>
                         </div>
 
@@ -42,8 +54,15 @@
                             <label class="col-4 col-form-label small fw-medium text-secondary">Phone</label>
                             <div class="col-8">
                                 @*  Bind to Phone property *@
-                                <input asp-for="PhoneNumber" class="form-control form-control-sm" />
-                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                                @if (isCustomer)
+                                    {
+                                    <input asp-for="PhoneNumber" disabled class="form-control form-control-sm" />
+                                    }
+                                    else
+                                    {
+                                    <input asp-for="PhoneNumber" class="form-control form-control-sm" />
+                                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                                    }
                             </div>
                         </div>
 
@@ -51,17 +70,31 @@
                             <label class="col-4 col-form-label small fw-medium text-secondary">Address</label>
                             <div class="col-8">
                                 @* Bind to Address property *@
-                                <input asp-for="StreetAddress" class="form-control form-control-sm" />
-                                <span asp-validation-for="StreetAddress" class="text-danger small"></span>
+                                 @if (isCustomer)
+                                    {
+                                    <input asp-for="StreetAddress" disabled class="form-control form-control-sm" />
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="StreetAddress" class="form-control form-control-sm" />
+                                        <span asp-validation-for="StreetAddress" class="text-danger small"></span>
+                                    }
                             </div>
                         </div>
 
                         <div class="row g-2 mb-2">
                             <label class="col-4 col-form-label small fw-medium text-secondary">City</label>
                             <div class="col-8">
-                                @* TODO: Bind to City property *@
-                                <input asp-for="City" class="form-control form-control-sm" />
-                                <span asp-validation-for="City" class="text-danger small"></span>
+                                @* Bind to City property *@
+                                @if (isCustomer)
+                                    {
+                                    <input asp-for="City" disabled class="form-control form-control-sm" />
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="City" class="form-control form-control-sm" />
+                                        <span asp-validation-for="City" class="text-danger small"></span>
+                                    }
                             </div>
                         </div>
 
@@ -69,8 +102,15 @@
                             <label class="col-4 col-form-label small fw-medium text-secondary">State</label>
                             <div class="col-8">
                                 @* Bind to State property *@
-                                <input asp-for="State" class="form-control form-control-sm" />
-                                <span asp-validation-for="State" class="text-danger small"></span>
+                                    @if (isCustomer)
+                                    {
+                                    <input asp-for="State" disabled class="form-control form-control-sm" />
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="State" class="form-control form-control-sm" />
+                                        <span asp-validation-for="State" class="text-danger small"></span>
+                                    }
                             </div>
                         </div>
 
@@ -78,8 +118,16 @@
                             <label class="col-4 col-form-label small fw-medium text-secondary">Zip Code</label>
                             <div class="col-8">
                                 @* Bind to PostalCode property *@
-                                <input asp-for="PostalCode" class="form-control form-control-sm" />
-                                <span asp-validation-for="PostalCode" class="text-danger small"></span>
+                                @if (isCustomer)
+                                {
+                                    <input asp-for="PostalCode" disabled class="form-control form-control-sm" />
+                                }
+                                else
+                                    {
+                                    <input asp-for="PostalCode" class="form-control form-control-sm" />
+                                    <span asp-validation-for="PostalCode" class="text-danger small"></span>
+                                    }
+                                  
                             </div>
                         </div>
 
@@ -105,7 +153,14 @@
                                 <label class="col-4 col-form-label small fw-medium text-secondary">Carrier</label>
                                 <div class="col-8">
                                     @* Bind to Carrier property *@
-                                    <input asp-for="Carrier" id="carrier" class="form-control form-control-sm" value="FedEx" />
+                                    @if (isCustomer)
+                                    {
+                                        <input asp-for="Carrier" disabled class="form-control form-control-sm" />
+                                    }
+                                    else
+                                        {
+                                        <input asp-for="Carrier" id="carrier" class="form-control form-control-sm"/>
+                                        }
                                 </div>
                             </div>
 
@@ -113,7 +168,14 @@
                                 <label class="col-4 col-form-label small fw-medium text-secondary">Tracking</label>
                                 <div class="col-8">
                                     @* Bind to TrackingNumber property *@
-                                    <input asp-for="TrackingNumber" id="trackingNumber" class="form-control form-control-sm" value="1234567890" />
+                                    @if (isCustomer)
+                                        {
+                                        <input asp-for="TrackingNumber" disabled class="form-control form-control-sm" />
+                                        }
+                                        else
+                                        {
+                                            <input asp-for="TrackingNumber" id="trackingNumber" class="form-control form-control-sm" />
+                                        }
                                 </div>
                             </div>
                             }
@@ -128,10 +190,13 @@
                                     </div>
                                 </div>
                             }
-
-                        <button asp-action="UpdateOrderDetails" type="submit" class="btn btn-accent w-100 fw-semibold mt-3">
-                            Update Order Details
-                        </button>
+                            
+                            @if (User.IsInRole(SD.RoleAdmin) || User.IsInRole(SD.RoleEmployee))
+                            {
+                            <button asp-action="UpdateOrderDetails" type="submit" class="btn btn-accent w-100 fw-semibold mt-3">
+                                Update Order Details
+                            </button>
+                            }
                     </div>
 
                     <!-- Right column: Order summary -->
@@ -175,19 +240,30 @@
                             </div>
                         </div>
 
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-accent fw-semibold">
-                                Start Processing
-                            </button>
-
-                            <button type="submit" onclick="return validateInput()" class="btn btn-accent fw-semibold">
-                                Ship Order
-                            </button>
-
-                            <button type="submit" class="btn btn-danger fw-semibold">
-                                Cancel Order
-                            </button>
-                        </div>
+                         @if (User.IsInRole(SD.RoleAdmin) || User.IsInRole(SD.RoleEmployee))
+                            {
+                                <div class="d-grid gap-2">
+                                    @if (Model.OrderStatus == SD.StatusApproved)
+                                    {
+                                        <button type="submit" asp-action="UpdateOrderStatus" asp-route-status="@SD.StatusInProcess" class="btn btn-accent fw-semibold">
+                                            Start Processing
+                                        </button>
+                                    }
+                                    @if (Model.OrderStatus == SD.StatusInProcess)
+                                    {
+                                        <button asp-action="UpdateOrderStatus" asp-route-status="@SD.StatusShipped" type="submit" onclick="return validateInput()" class="btn btn-warning fw-semibold">
+                                            Ship Order
+                                        </button>
+                                    }
+                                    @if (Model.OrderStatus != SD.StatusRefunded && Model.OrderStatus != SD.StatusCancelled
+                                                                                        && Model.OrderStatus != SD.StatusShipped)
+                                    {
+                                        <button asp-action="UpdateOrderStatus" asp-route-status="@SD.StatusCancelled" type="submit" class="btn btn-danger fw-semibold">
+                                            Cancel Order
+                                        </button>
+                                    }
+                                </div>
+                            }
                     </div>
                 </div>
             </div>
