@@ -11,6 +11,7 @@ using System.Security.Claims;
 namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = SD.RoleAdmin + "," + SD.RoleEmployee)]
     public class UserController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -74,6 +75,57 @@ namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
 
             TempData["success"] = "Role has been updated";
             return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> ChangePassword(string userId)
+        {
+            var user = await _userService.GetUserByIdAsync(userId);
+
+            if (user == null)
+            {
+                return Json(new { success = false, message = "User not found" });
+            }
+
+            AdminChangePasswordVM adminChangePasswordVM = new()
+            {
+                UserEmail = user.Email,
+                UserId = user.Id
+            };
+
+            return View(adminChangePasswordVM);
+        }
+        [HttpPost]
+        public async Task<IActionResult> ChangePasswordPOST(AdminChangePasswordVM adminChangePasswordVM)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(adminChangePasswordVM);
+            }
+
+            var user = await _userService.GetUserByIdAsync(adminChangePasswordVM.UserId);
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            var result = await _userManager.ResetPasswordAsync(user, token, adminChangePasswordVM.NewPassword);
+
+            //Succeed
+            if (result.Succeeded)
+            {
+                TempData["success"] = $"Password for {user.Email} has been changed successfully";
+                return RedirectToAction(nameof(Index));
+            }
+
+            //Failed
+            foreach(var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            adminChangePasswordVM.UserEmail = user.Email;
+            return View(adminChangePasswordVM);
         }
 
         #region API CALLS

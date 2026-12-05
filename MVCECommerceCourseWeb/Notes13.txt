@@ -13,3 +13,10 @@ something went wrong in Admin stuffs
 13.7 :
 - Check how the helper function userManager is used to change the role.
 - Make sure to match the asp-action="|name|" matches the function from the UserController
+13.8 :
+- Check on how helper function work for changing password. The ResetPasswordAsync need to have token for its parameter,
+to do this you can get it from GeneratePasswordResetTokenAsync
+13.9 :
+- Copy the snippet for ChangePassword.chstml view.
+- To generate the token for GeneratePasswordResetTokenAsync, we need to register a token provider on Program.cs
+On AddIdentity at the end, add .AddDefaultTokenProviders() before AddEntityFrameworkStores
