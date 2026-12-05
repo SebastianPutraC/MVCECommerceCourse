@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using MVCECommerceCourse.Business.Services;
 using MVCECommerceCourse.Business.Services.IServices;
 using MVCECommerceCourse.Models;
+using MVCECommerceCourse.Models.ViewModels;
 using MVCECommerceCourse.Utility;
 using System.Security.Claims;
 
@@ -28,6 +29,30 @@ namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
         public IActionResult Index()
         {
             return View();
+        }
+
+        public async Task<IActionResult> RoleManagement(string userId)
+        {
+            var user = await _userService.GetUserByIdAsync(userId);
+
+            if (user == null)
+            {
+                return Json(new { success = false, message = "User not found" });
+            }
+
+            RoleManagementVM RoleVM = new()
+            {
+                ApplicationUser = user,
+                RoleList = _roleManager.Roles.Select(u =>
+                new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+                {
+                    Text = u.Name,
+                    Value = u.Name
+                })
+            };
+            RoleVM.ApplicationUser.Role = (await _userManager.GetRolesAsync(user)).FirstOrDefault();
+
+            return View(RoleVM);
         }
 
 

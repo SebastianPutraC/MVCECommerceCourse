@@ -28,10 +28,10 @@ function loadDataTable() {
                     <a onclick="LockUnlock('${data.id}')" class="btn btn-sm ${isLocked? 'btn-danger': 'btn-success'}">
                         <i class="bi bi-${isLocked?'lock':'unlock'}"> </i> ${isLocked ? 'Lock':'Unlock'}
                     </a>
-                    <a href="/admin/user/RoleManagement?userId=${data}" class="btn btn-sm btn-outline-secondary">
+                    <a href="/admin/user/RoleManagement?userId=${data.id}" class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-person-badge"> </i> Role
                     </a>
-                    <a onclick="Delete('/admin/user/ChangePassword?userId=${data}')" class="btn btn-sm btn-outline-danger">
+                    <a onclick="Delete('/admin/user/ChangePassword?userId=${data.id}')" class="btn btn-sm btn-outline-danger">
                         <i class="bi bi-key-fill"></i> Password
                     </a>
                     </div>`
