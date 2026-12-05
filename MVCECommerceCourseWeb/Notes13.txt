@@ -1,0 +1,22 @@
+﻿13.2 :
+- Copy the snippet for the User's Index views. Make a User.js file and reference that on the index html file
+- To show the role for the user, we can add another variable "Role" to ApplicationUser with [NotMapped] attribute 
+This will be set on GetAll() API call on UserController
+13.4 :
+- The LockUnlock function on User will be called by the ajax function on users.js. Then the LockUnlock on the ajax function 
+will be called by the return statement above it
+- Add the toastr script link from the _Notification to _AdminLayout. It should work without copying that but just in case
+something went wrong in Admin stuffs
+- Check on user.js |data: { id: "id", lockoutEnd: "lockoutEnd" }| See how the data can be extracted for both id and lockoutEnd
+13.5 :
+- Copy the snippet for RoleManagement.cshtml view. 
+13.7 :
+- Check how the helper function userManager is used to change the role.
+- Make sure to match the asp-action="|name|" matches the function from the UserController
+13.8 :
+- Check on how helper function work for changing password. The ResetPasswordAsync need to have token for its parameter,
+to do this you can get it from GeneratePasswordResetTokenAsync
+13.9 :
+- Copy the snippet for ChangePassword.chstml view.
+- To generate the token for GeneratePasswordResetTokenAsync, we need to register a token provider on Program.cs
+On AddIdentity at the end, add .AddDefaultTokenProviders() before AddEntityFrameworkStores
