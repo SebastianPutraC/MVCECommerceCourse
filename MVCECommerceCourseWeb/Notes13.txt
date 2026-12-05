@@ -2,3 +2,9 @@
 - Copy the snippet for the User's Index views. Make a User.js file and reference that on the index html file
 - To show the role for the user, we can add another variable "Role" to ApplicationUser with [NotMapped] attribute 
 This will be set on GetAll() API call on UserController
+13.4 :
+- The LockUnlock function on User will be called by the ajax function on users.js. Then the LockUnlock on the ajax function 
+will be called by the return statement above it
+- Add the toastr script link from the _Notification to _AdminLayout. It should work without copying that but just in case
+something went wrong in Admin stuffs
+- Check on user.js |data: { id: "id", lockoutEnd: "lockoutEnd" }| See how the data can be extracted for both id and lockoutEnd
