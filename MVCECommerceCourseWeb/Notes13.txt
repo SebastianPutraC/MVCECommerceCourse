@@ -10,3 +10,6 @@ something went wrong in Admin stuffs
 - Check on user.js |data: { id: "id", lockoutEnd: "lockoutEnd" }| See how the data can be extracted for both id and lockoutEnd
 13.5 :
 - Copy the snippet for RoleManagement.cshtml view. 
+13.7 :
+- Check how the helper function userManager is used to change the role.
+- Make sure to match the asp-action="|name|" matches the function from the UserController

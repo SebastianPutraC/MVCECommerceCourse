@@ -55,6 +55,26 @@ namespace MVCECommerceCourseWeb.Areas.Admin.Controllers
             return View(RoleVM);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> UpdateRolePOST(RoleManagementVM roleManagementVM)
+        {
+            var user = await _userService.GetUserByIdAsync(roleManagementVM.ApplicationUser.Id);
+
+            if (user == null)
+            {
+                return Json(new { success = false, message = "User not found" });
+            }
+
+            string oldRole = (await _userManager.GetRolesAsync(user)).FirstOrDefault();
+            if(!(roleManagementVM.ApplicationUser.Role == oldRole))
+            {
+                await _userManager.RemoveFromRoleAsync(user, oldRole);
+                await _userManager.AddToRoleAsync(user, roleManagementVM.ApplicationUser.Role);
+            }
+
+            TempData["success"] = "Role has been updated";
+            return RedirectToAction(nameof(Index));
+        }
 
         #region API CALLS
         [AllowAnonymous]
