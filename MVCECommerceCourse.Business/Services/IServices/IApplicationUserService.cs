@@ -7,6 +7,7 @@ namespace MVCECommerceCourse.Business.Services.IServices
 {
     public interface IApplicationUserService
     {
-        Task<ApplicationUser?> GetUserByIdAsync(string id);
+        Task<ApplicationUser?> GetUserByIdAsync(string userId);
+        Task<IEnumerable<ApplicationUser>> GetAllUsersAsync();
     }
 }

@@ -1,0 +1,4 @@
+﻿13.2 :
+- Copy the snippet for the User's Index views. Make a User.js file and reference that on the index html file
+- To show the role for the user, we can add another variable "Role" to ApplicationUser with [NotMapped] attribute 
+This will be set on GetAll() API call on UserController
