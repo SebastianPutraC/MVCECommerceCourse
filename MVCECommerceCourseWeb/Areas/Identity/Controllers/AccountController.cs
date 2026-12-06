@@ -43,12 +43,12 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
                 if (result.Succeeded)
                 {
                     //Load saved session using user id
-                    var user = await _userManager.FindByEmailAsync(loginVM.Email);
-                    if (user != null)
-                    {
-                        var count = await _shoppingCartService.GetCartCountAsync(user.Id);
-                        HttpContext.Session.SetInt32(SD.SessionCart, count);
-                    }
+                    //var user = await _userManager.FindByEmailAsync(loginVM.Email);
+                    //if (user != null)
+                    //{
+                    //    var count = await _shoppingCartService.GetCartCountAsync(user.Id);
+                    //    HttpContext.Session.SetInt32(SD.SessionCart, count);
+                    //}
 
                     //Redirect to returnUrl if valid, otherwise redirect to Home
                     if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
@@ -118,7 +118,7 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
                     await _signInManager.SignInAsync(user, isPersistent: false);
 
                     //No session data, registering is new
-                    HttpContext.Session.SetInt32(SD.SessionCart, 0);
+                    //HttpContext.Session.SetInt32(SD.SessionCart, 0);
 
                     if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     {
