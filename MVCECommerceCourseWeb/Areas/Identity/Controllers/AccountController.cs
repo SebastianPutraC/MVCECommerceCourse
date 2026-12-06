@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using MVCECommerceCourse.Business.Services.IServices;
 using MVCECommerceCourse.Models;
 using MVCECommerceCourse.Models.ViewModels;
 using MVCECommerceCourse.Utility;
@@ -13,14 +14,16 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly IShoppingCartService _shoppingCartService;
 
         public AccountController(UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            RoleManager<IdentityRole> roleManager)
+            RoleManager<IdentityRole> roleManager, IShoppingCartService shoppingCartService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _roleManager = roleManager;
+            _shoppingCartService = shoppingCartService;
         }
 
         public IActionResult Login(string? returnUrl = null)
@@ -39,6 +42,14 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
 
                 if (result.Succeeded)
                 {
+                    //Load saved session using user id
+                    var user = await _userManager.FindByEmailAsync(loginVM.Email);
+                    if (user != null)
+                    {
+                        var count = await _shoppingCartService.GetCartCountAsync(user.Id);
+                        HttpContext.Session.SetInt32(SD.SessionCart, count);
+                    }
+
                     //Redirect to returnUrl if valid, otherwise redirect to Home
                     if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     {
@@ -106,6 +117,9 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
 
                     await _signInManager.SignInAsync(user, isPersistent: false);
 
+                    //No session data, registering is new
+                    HttpContext.Session.SetInt32(SD.SessionCart, 0);
+
                     if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     {
                         return Redirect(returnUrl);
@@ -128,6 +142,10 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
+
+            //Session logout, set the data to 0
+            HttpContext.Session.SetInt32(SD.SessionCart, 0);
+
             return RedirectToAction("Index", "Home", new { area = "Customer" });
         }
     }

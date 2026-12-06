@@ -1,0 +1,8 @@
+﻿14.1:
+- Check how to implement session on the program.cs. It has to be after app.UseRouting and
+before app.MapControllerRoute
+14.4:
+- Reminder that each session for each user has different data, so every login needs to load the session
+for the user by using their user.id. 
+- In register, you can set the session data to empty since there's no data to be saved
+- At logout, set the session data to 0 because there's no user (guest)

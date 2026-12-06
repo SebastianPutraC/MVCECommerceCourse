@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MVCECommerceCourse.Business.Services.IServices;
 using MVCECommerceCourse.Models;
+using MVCECommerceCourse.Utility;
 using System.Diagnostics;
 using System.Security.Claims;
 
@@ -55,6 +56,11 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
 
             shoppingCart.ApplicationUserId = userId;
             await _shoppingCartService.AddToCartAsync(shoppingCart);
+
+            //Save the count to session
+            var count = await _shoppingCartService.GetCartCountAsync(userId);
+            HttpContext.Session.SetInt32(SD.SessionCart, count);
+
             TempData["success"] = "Item added to cart";
             return RedirectToAction("Index");
         }
