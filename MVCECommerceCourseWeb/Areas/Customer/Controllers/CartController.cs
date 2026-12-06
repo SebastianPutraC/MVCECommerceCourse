@@ -14,13 +14,15 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
     public class CartController : Controller
     {
         private readonly IOrderService _orderService;
+        private readonly IEmailService _emailService;
         private readonly IShoppingCartService _shoppingCartService;
         private readonly IApplicationUserService _applicationUserService;
 
         public CartController(IOrderService orderService, IShoppingCartService shoppingCartService
-            , IApplicationUserService applicationUserService)
+            , IApplicationUserService applicationUserService, IEmailService emailService)
         {
             _orderService = orderService;
+            _emailService = emailService;
             _shoppingCartService = shoppingCartService;
             _applicationUserService = applicationUserService;
         }
@@ -90,8 +92,13 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
                 }).ToList();
 
             //create order
-
             await _orderService.CreateOrderAsync(shoppingCartVM.OrderHeader);
+
+            //Will send an email after a succesfull ordering
+            var user = await _applicationUserService.GetUserByIdAsync(userId);
+            await _emailService.SendOrderConfirmationEmailAsync(user.Email,
+                shoppingCartVM.OrderHeader.Id, (decimal)shoppingCartVM.OrderHeader.OrderTotal);
+
             return RedirectToAction("OrderConfirmation", new { id = shoppingCartVM.OrderHeader.Id });
         }
 
@@ -114,6 +121,9 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
                 {
                     cart.Count++;
                     await _shoppingCartService.UpdateCartAsync(cart);
+
+                    //Session
+                    await UpdateCardSessionAsync();
                 }
             }
             return RedirectToAction(nameof(Index));
@@ -126,6 +136,9 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
             {
                 cart.Count--;
                 await _shoppingCartService.UpdateCartAsync(cart);
+
+                //Session
+                await UpdateCardSessionAsync();
             }
             return RedirectToAction(nameof(Index));
         }
@@ -137,6 +150,9 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
             {
                 cart.Count = 0;
                 await _shoppingCartService.UpdateCartAsync(cart);
+
+                //Session
+                await UpdateCardSessionAsync();
             }
             return RedirectToAction(nameof(Index));
         }
@@ -170,7 +186,22 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
 
             await _shoppingCartService.UpdateCartAsync(cart);
 
+            //Session
+            await UpdateCardSessionAsync();
+
             return Ok(new { success = true });
+        }
+
+        //Session
+        private async Task UpdateCardSessionAsync()
+        {
+            var claimsIdentity = (ClaimsIdentity)User.Identity;
+            var userId = claimsIdentity?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!string.IsNullOrEmpty(userId))
+            {
+                var count = await _shoppingCartService.GetCartCountAsync(userId);
+                HttpContext.Session.SetInt32(SD.SessionCart, count);
+            }
         }
     }
 }

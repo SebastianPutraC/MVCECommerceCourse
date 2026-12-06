@@ -1,0 +1,32 @@
+﻿14.1:
+- Check how to implement session on the program.cs. It has to be after app.UseRouting and
+before app.MapControllerRoute
+14.4:
+- Reminder that each session for each user has different data, so every login needs to load the session
+for the user by using their user.id. 
+- In register, you can set the session data to empty since there's no data to be saved
+- At logout, set the session data to 0 because there's no user (guest)
+14.5:
+- Check how the InvokeAsync() work on the CartCountViewComponent. This is how you check if the user is authenticated,
+exists, and after that check if there's a session data for SessionCart. If not, set them based on the database information
+14.6:
+- Copy the cart segment on the header from _Layout to the new Shared -> Components -> CartCount -> Default View
+- The core logic is already there on the CartCountViewComponents, I commented the session check on AccountController both at login and register
+14.7:
+- Set up an account on Mailjet and copy then save the API and Secret Key
+14.9:
+- Install a new NuGet package named "Mailjet.Api" for Business project
+- Setup the Mailjet on appsettings.Development.json, copy this
+  "Mailjet": {
+    "ApiKey":,
+    "SecretKey":,
+    "SenderEmail",
+    "SenderName"
+    }
+This will be used as the info for EmailService 
+- You need to create a new sender address on the Mailjet site, you can use using email account that is not important
+14.11：
+ー Check how EmailService work, see how the email can be sent from this to your private account
+- After creating a new order, check on CartController how it send an email after a succesfull ordering. Create a new account on the site and
+use the email previously registered on Mailjet, then there should be confirmation on the spam 
+- On the EmailService you can comment the response part if you dont need to send an email after ordering.
