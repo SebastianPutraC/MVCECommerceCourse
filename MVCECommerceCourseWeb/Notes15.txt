@@ -1,2 +1,11 @@
 ﻿15.1 :
 - Copy the snippet for the admin dashboard index view
+15.3 :
+- We are using Chart.js to show the charts on the admin dashboard. Copy the script to _AdminLayout
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>. The @4 is simply to specify the version but can be removed
+- On the dashboard index, the settings for the charts is made from the script section below
+15.5 :
+- To get the data for the charts. you can use this |$.getJson('/Admin/Dashboard/GetChartData', function(data))|.
+Check how it works on the dashboard index and later on dashboard.js
+15.10 :
+- Just check how the styling and how to make the chart work on dashboard.js
