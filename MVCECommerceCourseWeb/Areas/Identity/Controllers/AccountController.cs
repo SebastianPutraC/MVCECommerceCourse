@@ -93,12 +93,13 @@ namespace MVCECommerceCourseWeb.Areas.Identity.Controllers
         public async Task<IActionResult> Register(RegisterVM registerVM, string? returnUrl = null)
         {
             //?? Why create this on controller instead of initialize it on migration?
-            if (!await _roleManager.RoleExistsAsync(SD.RoleCustomer))
-            {
-                await _roleManager.CreateAsync(new IdentityRole(SD.RoleCustomer));
-                await _roleManager.CreateAsync(new IdentityRole(SD.RoleAdmin));
-                await _roleManager.CreateAsync(new IdentityRole(SD.RoleEmployee));
-            }
+            //Moved to DbInitializer
+            //if (!await _roleManager.RoleExistsAsync(SD.RoleCustomer))
+            //{
+            //    await _roleManager.CreateAsync(new IdentityRole(SD.RoleCustomer));
+            //    await _roleManager.CreateAsync(new IdentityRole(SD.RoleAdmin));
+            //    await _roleManager.CreateAsync(new IdentityRole(SD.RoleEmployee));
+            //}
             if (ModelState.IsValid)
             {
                 var user = new ApplicationUser
