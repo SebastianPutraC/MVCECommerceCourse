@@ -1,0 +1,6 @@
+﻿16.1 :
+- Create a stripe account that accept invoice. Add another thing to appsettings.Development.json related
+to the stripe information. Copy the SecretKey and PublishableKey there
+16.2 :
+- Install the nuget package Stripe.net for the MVCECommerceCourseWeb project
+- |StripeConfiguration.ApiKey = builder.Configuration.GetSection("Stripe:SecretKey").Get<string>();| Put that before routing

@@ -4,6 +4,7 @@ using MVCECommerceCourse.Business.Services;
 using MVCECommerceCourse.Business.Services.IServices;
 using MVCECommerceCourse.Data;
 using MVCECommerceCourse.Models;
+using Stripe;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -60,6 +61,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+StripeConfiguration.ApiKey = builder.Configuration.GetSection("Stripe:SecretKey").Get<string>();
 
 app.UseHttpsRedirection();
 app.UseRouting();
