@@ -1,0 +1,13 @@
+﻿17.1 :
+- Check how different the type of register for customer (usual register) and creating new user for admin/employee
+Using the create user button
+17.2 :
+- Move the create the roles at AccountController register function and seed them on DbInitializer
+- Besides the role, you can seed an admin also at DbInitializer. 
+- The end part of the admin data on DbInitializer is the password (Admin123*)
+17.3 :
+- Dont forget to add DbInitializer as a new service in program.cs.
+- After app.run on program.cs. Make a new function named SeedDatbase that will call InitializeAsync from DbInitializer
+Then call the SeedDatabase function before MapControllerRoute. With this, we dont need to manually migrate the new admin
+17.4 :
+- When clearing the cart after ordering, make sure to set the data on session (SD.SessionCart) back to 0

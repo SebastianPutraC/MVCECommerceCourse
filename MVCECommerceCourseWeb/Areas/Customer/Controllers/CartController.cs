@@ -99,6 +99,10 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
             await _emailService.SendOrderConfirmationEmailAsync(user.Email,
                 shoppingCartVM.OrderHeader.Id, (decimal)shoppingCartVM.OrderHeader.OrderTotal);
 
+            //Clear cart
+            await _shoppingCartService.ClearCartAsync(userId);
+            HttpContext.Session.SetInt32(SD.SessionCart, 0);
+
             return RedirectToAction("OrderConfirmation", new { id = shoppingCartVM.OrderHeader.Id });
         }
 

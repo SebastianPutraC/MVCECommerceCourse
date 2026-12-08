@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using MVCECommerceCourse.Business.Services;
 using MVCECommerceCourse.Business.Services.IServices;
 using MVCECommerceCourse.Data;
+using MVCECommerceCourse.DataAccess.DBInitializer;
 using MVCECommerceCourse.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,6 +32,7 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IShoppingCartService, ShoppingCartService>();
+builder.Services.AddScoped<IDbInitializer, DbInitializer>();
 builder.Services.AddScoped<IApplicationUserService, ApplicationUserService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 
@@ -72,6 +74,8 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+await SeedDatabase();
+
 app.MapControllerRoute(
     name: "MyArea",
     pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}")
@@ -85,3 +89,13 @@ app.MapControllerRoute(
 
 
 app.Run();
+
+
+async Task SeedDatabase()
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var dbInitializer = scope.ServiceProvider.GetRequiredService<IDbInitializer>();
+        await dbInitializer.InitializeAsync();
+    }
+}
