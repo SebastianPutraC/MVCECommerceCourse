@@ -1,0 +1,3 @@
+﻿17.1 :
+- Check how different the type of register for customer (usual register) and creating new user for admin/employee
+Using the create user button
