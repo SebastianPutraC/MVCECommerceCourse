@@ -4,3 +4,11 @@ to the stripe information. Copy the SecretKey and PublishableKey there
 16.2 :
 - Install the nuget package Stripe.net for the MVCECommerceCourseWeb project
 - |StripeConfiguration.ApiKey = builder.Configuration.GetSection("Stripe:SecretKey").Get<string>();| Put that before routing
+16.3 :
+- Copy "Create a Checkout Session" from Stripe api site and use the .NET version, use it on the CartController
+on IndexPOST after CreateOrderAsync()
+- Check how the stripe functions
+16.5 :
+- Learn how the stripe work on indexPOST and orderConfirmation in CartController
+16.8 :
+- Dont forget to install Stripe at the business layer as well

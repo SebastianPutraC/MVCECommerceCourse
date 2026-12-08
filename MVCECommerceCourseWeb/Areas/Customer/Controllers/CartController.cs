@@ -1,9 +1,12 @@
+using Mailjet.Client.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MVCECommerceCourse.Business.Services.IServices;
 using MVCECommerceCourse.Models;
 using MVCECommerceCourse.Models.ViewModels;
 using MVCECommerceCourse.Utility;
+using Stripe;
+using Stripe.Checkout;
 using System.Diagnostics;
 using System.Security.Claims;
 
@@ -72,38 +75,92 @@ namespace MVCECommerceCourseWeb.Areas.Customer.Controllers
             }
 
             var cartItems = await _shoppingCartService.GetUserCartItemsAsync(userId);
-
             shoppingCartVM.ShoppingCartList = cartItems;
             shoppingCartVM.OrderHeader.OrderDate = DateTime.UtcNow;
             shoppingCartVM.OrderHeader.ApplicationUserId = userId;
 
             foreach (var cart in shoppingCartVM.ShoppingCartList)
             {
-                shoppingCartVM.OrderHeader.OrderTotal += (cart.Product.Price * cart.Count);
+                shoppingCartVM.OrderHeader.OrderTotal += (cart.Price * cart.Count);
             }
 
-            shoppingCartVM.OrderHeader.OrderStatus = SD.StatusApproved;
-            shoppingCartVM.OrderHeader.OrderDetails = shoppingCartVM.ShoppingCartList
-                .Select(cart => new OrderDetails
-                {
-                    ProductId = cart.ProductId,
-                    Price = cart.Price,
-                    Count = cart.Count,
-                }).ToList();
 
-            //create order
+            shoppingCartVM.OrderHeader.OrderStatus = SD.StatusPending;
+            shoppingCartVM.OrderHeader.OrderDetails = shoppingCartVM.ShoppingCartList.Select(cart => new OrderDetails
+            {
+                ProductId = cart.ProductId,
+                Price = cart.Price,
+                Count = cart.Count,
+            }).ToList();
+            //create order 
+
             await _orderService.CreateOrderAsync(shoppingCartVM.OrderHeader);
 
-            //Will send an email after a succesfull ordering
-            var user = await _applicationUserService.GetUserByIdAsync(userId);
-            await _emailService.SendOrderConfirmationEmailAsync(user.Email,
-                shoppingCartVM.OrderHeader.Id, (decimal)shoppingCartVM.OrderHeader.OrderTotal);
+            try
+            {
+                var domain = Request.Scheme + "://" + Request.Host.Value + "/";
 
-            return RedirectToAction("OrderConfirmation", new { id = shoppingCartVM.OrderHeader.Id });
+                var sessionUrl = await _orderService.CreateStripeCheckoutSessionAsync(shoppingCartVM.OrderHeader, shoppingCartVM.ShoppingCartList, domain);
+
+                await _shoppingCartService.ClearCartAsync(userId);
+                HttpContext.Session.SetInt32(SD.SessionCart, 0);
+                Response.Headers.Append("Location", sessionUrl);
+                return new StatusCodeResult(303);
+
+            }
+            catch (StripeException ex)
+            {
+                TempData["error"] = "Payment processing failed. Please try again.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            //Will send an email after a succesfull ordering, moved to OrderConfirmation
+            //var user = await _applicationUserService.GetUserByIdAsync(userId);
+            //await _emailService.SendOrderConfirmationEmailAsync(user.Email,
+            //    shoppingCartVM.OrderHeader.Id, (decimal)shoppingCartVM.OrderHeader.OrderTotal);
         }
 
         public async Task<IActionResult> OrderConfirmation(int id)
         {
+            var orderHeader = await _orderService.GetOrderByIdAsync(id, includeUser: true);
+            if (orderHeader == null)
+            {
+                return NotFound();
+            }
+            var claimsIdentity = (ClaimsIdentity)User.Identity;
+            var userId = claimsIdentity?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+            if (orderHeader.ApplicationUserId != userId)
+            {
+                return RedirectToAction("AccessDenied", "Account", new { area = "Identity" });
+            }
+
+            try
+            {
+                var result = await _orderService.VerifyStripePaymentAsync(orderHeader);
+
+                if (result)
+                {
+                    TempData["success"] = "Payment completed successfully! Your order has been confirmed.";
+                }
+                else
+                {
+                    TempData["error"] = "Payment status is pending. Please contact support if you completed the payment.";
+                }
+            }
+            catch (StripeException ex)
+            {
+                TempData["error"] = "Unable to verify payment status. Please contact support with your order number.";
+            }
+
+            var user = await _applicationUserService.GetUserByIdAsync(userId);
+            await _emailService.SendOrderConfirmationEmailAsync(user.Email,
+                orderHeader.Id, (decimal)orderHeader.OrderTotal);
+
+
             return View(id);
         }
 
