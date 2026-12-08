@@ -9,3 +9,5 @@ Using the create user button
 - Dont forget to add DbInitializer as a new service in program.cs.
 - After app.run on program.cs. Make a new function named SeedDatbase that will call InitializeAsync from DbInitializer
 Then call the SeedDatabase function before MapControllerRoute. With this, we dont need to manually migrate the new admin
+17.4 :
+- When clearing the cart after ordering, make sure to set the data on session (SD.SessionCart) back to 0
